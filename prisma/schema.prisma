@@ -1,0 +1,140 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  
+}
+
+//////////////////////////////////////////////////////
+// ENUMS
+//////////////////////////////////////////////////////
+
+enum Role {
+  USER
+  DEPANNEUR
+  ADMIN
+}
+
+enum RequestStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+//////////////////////////////////////////////////////
+// USER
+//////////////////////////////////////////////////////
+
+model User {
+  id        String   @id @default(cuid())
+
+  name      String
+  email     String   @unique
+  password  String
+  phone     String
+
+  role      Role     @default(USER)
+  isBlocked Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relations
+  requests        Request[] @relation("ClientRequests")
+  assignedRequests Request[] @relation("DepanneurRequests")
+}
+
+//////////////////////////////////////////////////////
+// DEMANDE SINISTRE
+//////////////////////////////////////////////////////
+
+model Request {
+  id String @id @default(cuid())
+
+  // client
+  userId String
+  user   User   @relation("ClientRequests", fields: [userId], references: [id])
+
+  // infos visibles dans l'admin
+  clientName  String
+  clientPhone String
+
+  // localisation
+  latitude  Float
+  longitude Float
+  city      String?
+
+  // panne
+  problemType String
+  vehicle     String
+
+  // photo
+  photoUrl String?
+
+  // statut
+  status RequestStatus @default(NEW)
+
+  // dépanneur assigné
+  depanneurId String?
+  depanneur   User? @relation("DepanneurRequests", fields: [depanneurId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+//////////////////////////////////////////////////////
+// CENTRES DE DEPANNAGE
+//////////////////////////////////////////////////////
+
+model Center {
+  id String @id @default(cuid())
+
+  name String
+
+  address String
+  phone   String
+
+  latitude  Float
+  longitude Float
+
+  openingHours String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+//////////////////////////////////////////////////////
+// CONTENU DU SITE (mini CMS)
+//////////////////////////////////////////////////////
+
+// model PageContent {
+//   id String @id @default(cuid())
+
+//   page    String   // home, engagement, about, services...
+//   title   String?
+//   content String   @db.Text
+
+//   updatedAt DateTime @updatedAt
+// }
+
+//////////////////////////////////////////////////////
+// IMAGES DU SITE
+//////////////////////////////////////////////////////
+
+// model SiteImage {
+//   id String @id @default(cuid())
+
+//   name String
+//   imageUrl String
+
+//   createdAt DateTime @default(now())
+// }
