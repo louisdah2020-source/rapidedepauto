@@ -263,10 +263,10 @@ export default function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {[
                 { url: "/Gemini_Generated_Image_k8zicjk8zicjk8zi.png", title: "Remplacement pare-brise" },
-                { url: "/WhatsApp Image 2026-04-07 at 13.33.13.jpeg", title: "Remplacement pare-brise" },
-                { url: "/WhatsApp Image 2026-04-07 at 13.33.12.jpeg", title: "Remplacement pare-brise" },
-                { url: "/WhatsApp Image 2026-04-07 at 13.34.18.jpeg", title: "Remplacement pare-brise" },
-                { url: "/WhatsApp Image 2026-04-07 at 13.34.13.jpeg", title: "Remplacement pare-brise" },
+                { url: "/image1.jpeg", title: "Remplacement pare-brise" },
+                { url: "/image2.jpeg", title: "Remplacement pare-brise" },
+                { url: "/image3.jpeg", title: "Remplacement pare-brise" },
+                { url: "/image4.jpeg", title: "Remplacement pare-brise" },
               ].map((item, i) => (
                 <motion.div
                   key={i}

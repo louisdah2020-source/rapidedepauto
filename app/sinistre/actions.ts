@@ -37,7 +37,7 @@ export async function createSinistreAction(rawInput: SinistreInput) {
     return { success: true, id: request.id };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { success: false, error: error.errors[0].message };
+      return { success: false, error: error.issues[0].message };
     }
     console.error("Erreur lors de la création du sinistre:", error);
     return { success: false, error: "Erreur lors de l'enregistrement." };
