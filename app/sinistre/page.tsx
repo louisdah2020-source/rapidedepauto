@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getDemandes, saveDemandes, nextId, todayStr } from "@/app/data/demandesStore";
+import { createSinistreAction } from "./actions";
 
 const cities = [
   "Abidjan", "Yamoussoukro", "Bouaké", "Daloa", "San-Pédro",
@@ -113,6 +114,10 @@ const Sinistre = () => {
       if (!brand) errs.brand = "Veuillez sélectionner la marque.";
       if (!model.trim()) errs.model = "Le modèle est requis.";
     }
+    
+    if (s === 4) {
+      // Optionnel : validation spécifique pour le contact si besoin
+    }
 
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -147,30 +152,46 @@ const Sinistre = () => {
 
   // ── submit ──────────────────────────────────────────────────────────────────
 
-  function handleSubmit() {
-    const demandes = getDemandes();
-
-    // Build type string from selected zones
+  async function handleSubmit() {
     const typeLabel = selectedZones
       .map((z) => damageZones.find((d) => d.id === z)?.label ?? z)
       .join(", ");
 
-    const newDemande = {
-      id:        nextId(demandes),
-      client:    name.trim(),
-      tel:       phone.trim(),
-      email:     "",                      // not collected in the form
-      ville:     city,
-      type:      typeLabel,
-      vehicule:  `${brand} ${model}`.trim(),
-      statut:    "nouvelle" as const,
-      date:      todayStr(),
-      assurance: insured === "oui" ? "Assuré" : "Non assuré",
-      notes:     `Contact préféré : ${contactMethod === "call" ? "Appel" : "Rappel"}`,
-    };
+    try {
+      const result = await createSinistreAction({
+        clientName: name.trim(),
+        clientPhone: phone.trim(),
+        city: city,
+        problemType: typeLabel,
+        vehicle: `${brand} ${model}`.trim(),
+        notes: `Assuré: ${insured}. Contact: ${contactMethod === "call" ? "Appel" : "Rappel"}`,
+      });
 
-    saveDemandes([newDemande, ...demandes]);
-    setSubmitted(true);
+      if (!result.success) {
+        throw new Error(result.error);
+      }
+
+      // On garde le store local pour l'instant pour la compatibilité UI
+      const newDemande = {
+        id: result.id || nextId(getDemandes()),
+        client: name.trim(),
+        tel: phone.trim(),
+        email: "",
+        ville: city,
+        type: typeLabel,
+        vehicule: `${brand} ${model}`.trim(),
+        statut: "nouvelle" as const,
+        date: todayStr(),
+        assurance: insured === "oui",
+        notes: `Contact préféré : ${contactMethod === "call" ? "Appel" : "Rappel"}`,
+      };
+      
+      const demandes = getDemandes();
+      saveDemandes([newDemande, ...demandes]);
+      setSubmitted(true);
+    } catch (error) {
+      setErrors({ submit: "Une erreur est survenue lors de l'envoi." });
+    }
   }
 
   // ── success screen ───────────────────────────────────────────────────────────

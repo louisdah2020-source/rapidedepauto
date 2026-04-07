@@ -4,13 +4,11 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mysql"
-  
+  provider = "sqlite"
 }
 
 //////////////////////////////////////////////////////
@@ -35,22 +33,61 @@ enum RequestStatus {
 //////////////////////////////////////////////////////
 
 model User {
-  id        String   @id @default(cuid())
-
-  name      String
-  email     String   @unique
-  password  String
-  phone     String
-
-  role      Role     @default(USER)
-  isBlocked Boolean  @default(false)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  password      String?
+  phone         String?
+  role          Role      @default(USER)
+  isBlocked     Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
 
   // relations
   requests        Request[] @relation("ClientRequests")
   assignedRequests Request[] @relation("DepanneurRequests")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
 }
 
 //////////////////////////////////////////////////////
@@ -61,21 +98,22 @@ model Request {
   id String @id @default(cuid())
 
   // client
-  userId String
-  user   User   @relation("ClientRequests", fields: [userId], references: [id])
+  userId String?
+  user   User?   @relation("ClientRequests", fields: [userId], references: [id])
 
   // infos visibles dans l'admin
   clientName  String
   clientPhone String
 
   // localisation
-  latitude  Float
-  longitude Float
+  latitude  Float?
+  longitude Float?
   city      String?
 
   // panne
   problemType String
   vehicle     String
+  notes       String?
 
   // photo
   photoUrl String?
