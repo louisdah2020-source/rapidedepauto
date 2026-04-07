@@ -13,8 +13,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent } from "@/components/ui/card";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { getDemandes, saveDemandes, nextId, todayStr } from "@/app/data/demandesStore";
 import { createSinistreAction } from "./actions";
 
@@ -237,8 +235,6 @@ const Sinistre = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
-
       {/* Banner */}
       <section className="gradient-navy pt-28 pb-16">
         <div className="container mx-auto px-4 text-center">

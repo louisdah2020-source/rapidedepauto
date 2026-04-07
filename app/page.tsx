@@ -1,235 +1,334 @@
 "use client";
-import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
-import Image from 'next/image'
-import { Car, ChevronRight, Clock, MapPin, Phone, Shield, Star, Truck, Wrench } from "lucide-react";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, ShieldCheck, Wrench, Truck, Clock, MapPin, CheckCircle2, PhoneCall, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.15, duration: 0.6, ease: "easeOut" as const },
-  }),
-};
 
-const stats = [
-  { value: "+10", label: "Ans d'expérience", icon: Clock },
-  { value: "+80", label: "Centres techniques", icon: MapPin },
-  { value: "+7", label: "Partenaires assurance", icon: Shield },
-];
-
-const services = [
+const slides = [
   {
-    icon: Car,
-    title: "Remplacement Pare-brise",
-    description: "Remplacement rapide et professionnel de votre pare-brise avec des pièces de qualité certifiée.",
+    id: 1,
+    title: "Expertise Pare-Brise",
+    subtitle: "Réparation et remplacement rapide par nos experts certifiés.",
+    image: "/Gemini_Generated_Image_k8zicjk8zicjk8zi.png",
+    icon: ShieldCheck,
+    color: "text-blue-400",
   },
   {
-    icon: Truck,
-    title: "Dépannage Auto",
-    description: "Service de dépannage et remorquage disponible 24h/24, 7j/7 sur tout le territoire.",
-  },
-  {
+    id: 2,
+    title: "Dépannage Pneumatique",
+    subtitle: "Une crevaison ? Nous changeons votre roue sur place en un temps record.",
+    image: "/Gemini_Generated_Image_qhdakkqhdakkqhda.png",
     icon: Wrench,
-    title: "Réparation d'Impact",
-    description: "Réparation des impacts et fissures sur votre pare-brise sans remplacement complet.",
+    color: "text-secondary",
+  },
+  {
+    id: 3,
+    title: "Remorquage 24h/7j",
+    subtitle: "Assistance routière complète et remorquage sécurisé où que vous soyez.",
+    image: "/Gemini_Generated_Image_nmcc44nmcc44nmcc.png",
+    icon: Truck,
+    color: "text-red-400",
   },
 ];
 
-const testimonials = [
-  { name: "Kofi Mensah", city: "Abidjan", text: "Service rapide et compétences incroyables. Je recommande vivement !", rating: 5 },
-  { name: "Ama Boateng", city: "Yamoussoukro", text: "Expérience parfaite, rapide et professionnelle. Merci beaucoup !", rating: 5 },
-  { name: "Youssef Traore", city: "Bouaké", text: "Service de qualité, je les recommande sans hésitation.", rating: 5 },
-];
-export default function Home() {
-  return (<div className="min-h-screen bg-background">
-     {/* Hero */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <Image src="/bg.png" alt="" className="w-full h-full object-cover" width={1920} height={1080} />
-          <div className="absolute inset-0 gradient-navy opacity-80" />
-        </div>
-        <div className="container relative mx-auto px-4 pt-24">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            className="max-w-2xl"
-          >
-            <motion.p variants={fadeUp} custom={0} className="text-white font-semibold text-sm uppercase tracking-widest mb-4">
-              Remplacement Pare-brise & Dépannage Auto
-            </motion.p>
-            <motion.h1 variants={fadeUp} custom={1} className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground leading-tight mb-6">
-              Votre sécurité,{" "}
-              <span className="text-primary bg-white p-1">notre priorité</span>
-            </motion.h1>
-            <motion.p variants={fadeUp} custom={2} className="text-white text-lg md:text-xl mb-10 max-w-lg">
-              Un réseau de centres techniques à travers toute la Côte d'Ivoire. Service rapide, professionnel et agréé toutes assurances.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-4">
-              <Link href="/sinistre">
-                <Button size="lg" className="gradient-sky text-primary-foreground font-semibold text-lg px-8 py-6 hover:opacity-90 transition-opacity animate-pulse-glow">
-                  Déclarer un sinistre
-                  <ChevronRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <a href="tel:+22507070707">
-                <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary hover:bg-primary hover:text-white text-lg px-8 py-6">
-                  <Phone className="mr-2 h-5 w-5" />
-                  Nous appeler
-                </Button>
-              </a>
+export default function HomePage() {
+  const [current, setCurrent] = useState(0);
+  const [showPopup, setShowPopup] = useState(false);
+
+  useEffect(() => {
+    const hasSeenPopup = localStorage.getItem("towly-popup-seen");
+    if (!hasSeenPopup) {
+      const timer = setTimeout(() => setShowPopup(true), 2500); // Apparaît après 2.5 secondes
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const closePopup = () => {
+    setShowPopup(false);
+    localStorage.setItem("towly-popup-seen", "true");
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => setCurrent((current + 1) % slides.length);
+  const prevSlide = () => setCurrent((current - 1 + slides.length) % slides.length);
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Popup d'ouverture */}
+      <AnimatePresence>
+        {showPopup && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="bg-card border border-border rounded-3xl p-8 max-w-lg w-full shadow-2xl relative overflow-hidden"
+            >
+              <div className="absolute top-4 right-4">
+                <button onClick={closePopup} className="p-2 rounded-full hover:bg-muted transition-colors">
+                  <X className="h-5 w-5 text-muted-foreground" />
+                </button>
+              </div>
+              
+              <div className="flex flex-col items-center text-center">
+                <div className="relative w-full h-48 mb-6 rounded-2xl overflow-hidden">
+                  <Image
+                    src="/Gemini_Generated_Image_k8zicjk8zicjk8zi.png" 
+                    alt="Assistance Towly"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Besoin d'une assistance ?</h2>
+                <p className="text-muted-foreground mb-8 text-lg">
+                  Ne restez pas bloqué. Déclarez votre sinistre en ligne en moins de 2 minutes pour une intervention prioritaire.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 w-full">
+                  <Button asChild onClick={closePopup} className="flex-1 gradient-sky text-white font-bold py-6 text-base">
+                    <Link href="/sinistre">Déclarer un sinistre</Link>
+                  </Button>
+                  <Button variant="outline" onClick={closePopup} className="flex-1 py-6 text-base">
+                    Plus tard
+                  </Button>
+                </div>
+              </div>
             </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-20 -mt-16 relative z-10">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-6">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fadeUp}
-              >
-                <Card className="glass hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="p-8 text-center">
-                    <stat.icon className="h-10 w-10 mx-auto mb-4 text-secondary group-hover:scale-110 transition-transform" />
-                    <p className="text-4xl font-bold text-primary mb-2">{stat.value}</p>
-                    <p className="text-muted-foreground font-medium">{stat.label}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
           </div>
-        </div>
-      </section>
+        )}
+      </AnimatePresence>
 
-      {/* Services */}
-      <section id="services" className="py-24 bg-muted/50">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <motion.p variants={fadeUp} custom={0} className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">
-              Ce que nous offrons
-            </motion.p>
-            <motion.h2 variants={fadeUp} custom={1} className="text-3xl md:text-5xl font-bold text-primary">
-              Nos Services
-            </motion.h2>
-          </motion.div>
+      <main className="flex-grow">
+        {/* Hero Slider Section */}
+        <section className="relative h-[85vh] w-full overflow-hidden bg-black">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current}
+              initial={{ opacity: 0, scale: 1.1 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="absolute inset-0"
+            >
+              {/* Overlay Gradient */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10" />
+              
+              {/* Image */}
+              <Image
+                src={slides[current].image}
+                alt={slides[current].title}
+                fill
+                priority
+                unoptimized
+                className="object-cover"
+              />
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map((service, i) => (
-              <motion.div
-                key={service.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fadeUp}
-              >
-                <Card className="h-full group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border-0 bg-card">
-                  <CardContent className="p-8">
-                    <div className="w-16 h-16 rounded-2xl gradient-navy flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                      <service.icon className="h-8 w-8 text-primary" />
+              {/* Content */}
+              <div className="absolute inset-0 z-20 flex items-center">
+                <div className="container mx-auto px-6">
+                  <motion.div
+                    initial={{ x: -50, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.5 }}
+                    className="max-w-2xl"
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      {(() => {
+                        const Icon = slides[current].icon;
+                        return <Icon className={`h-8 w-8 ${slides[current].color}`} />;
+                      })()}
+                      <span className="text-primary-foreground font-medium tracking-wider uppercase text-sm">
+                        Service Towly Pro
+                      </span>
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{service.description}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 gradient-navy relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
-        </div>
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <motion.h2 variants={fadeUp} custom={0} className="text-3xl md:text-5xl font-bold text-primary mb-6">
-              Un réseau de centres à travers toute la Côte d'Ivoire
-            </motion.h2>
-            <motion.p variants={fadeUp} custom={1} className="text-primary text-lg mb-10">
-              Trouvez le centre le plus proche de chez vous et bénéficiez d'un service rapide et de qualité.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={2}>
-              <Link href="/sinistre">
-                <Button size="lg" className="gradient-sky text-white font-semibold text-lg px-10 py-6 hover:opacity-90 transition-opacity">
-                  Faire une déclaration
-                  <ChevronRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
+                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                      {slides[current].title.split(' ')[0]}{" "}
+                      <span className={slides[current].color}>
+                        {slides[current].title.split(' ').slice(1).join(' ')}
+                      </span>
+                    </h1>
+                    <p className="text-xl text-gray-200 mb-10 leading-relaxed max-w-lg">
+                      {slides[current].subtitle}
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                      <Button asChild size="lg" className="gradient-sky text-primary-foreground px-8 font-bold">
+                        <Link href="/sinistre">Déclarer un sinistre</Link>
+                      </Button>
+                      <Button asChild size="lg" variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">
+                        <Link href="/services">Nos Services</Link>
+                      </Button>
+                    </div>
+                  </motion.div>
+                </div>
+              </div>
             </motion.div>
-          </motion.div>
-        </div>
-      </section>
+          </AnimatePresence>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="py-24">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-16"
+          {/* Navigation Controls */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 backdrop-blur-md transition-all"
           >
-            <motion.p variants={fadeUp} custom={0} className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">
-              Ils nous font confiance
-            </motion.p>
-            <motion.h2 variants={fadeUp} custom={1} className="text-3xl md:text-5xl font-bold text-primary">
-              Témoignages
-            </motion.h2>
-          </motion.div>
+            <ChevronLeft className="h-8 w-8" />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 backdrop-blur-md transition-all"
+          >
+            <ChevronRight className="h-8 w-8" />
+          </button>
+        </section>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <motion.div
-                key={t.name}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                variants={fadeUp}
-              >
-                <Card className="h-full hover:shadow-xl transition-shadow duration-300">
-                  <CardContent className="p-8">
-                    <div className="flex gap-1 mb-4">
-                      {Array.from({ length: t.rating }).map((_, j) => (
-                        <Star key={j} className="h-5 w-5 fill-secondary text-secondary" />
+        {/* Quick Stats Section */}
+        <section className="py-12 bg-muted/30 border-y border-border">
+          <div className="container mx-auto px-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              {[
+                { label: "Intervention", value: "30 min", icon: Clock },
+                { label: "Disponibilité", value: "24h/6j", icon: ShieldCheck },
+                { label: "Experts", value: "50+", icon: Wrench },
+                { label: "Villes", value: "02+", icon: MapPin },
+              ].map((stat, i) => (
+                <div key={i} className="flex flex-col items-center">
+                  <stat.icon className="h-6 w-6 text-secondary mb-2" />
+                  <span className="text-2xl font-bold text-foreground">{stat.value}</span>
+                  <span className="text-sm text-muted-foreground">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Services Overview */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-6">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">Nos Services d'Urgence</h2>
+              <p className="text-muted-foreground text-lg">
+                rapide auto depannage vous accompagne avec des solutions de dépannage modernes et une transparence totale sur les tarifs.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  title: "Bris de Glace",
+                  desc: "Réparation d'impact ou remplacement de pare-brise à domicile ou en atelier.",
+                  icon: ShieldCheck,
+                },
+                {
+                  title: "Dépannage Mécanique",
+                  desc: "Batterie à plat, erreur de carburant ou crevaison ? Nos dépanneurs interviennent sur place.",
+                  icon: Wrench,
+                },
+                {
+                  title: "Remorquage Longue Distance",
+                  desc: "Transport sécurisé de votre véhicule vers le garage de votre choix ou votre domicile.",
+                  icon: Truck,
+                },
+              ].map((service, i) => (
+                <div key={i} className="p-8 rounded-2xl border border-border bg-card hover:border-secondary/50 transition-colors group">
+                  <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <service.icon className="h-6 w-6 text-secondary" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-4">{service.title}</h3>
+                  <p className="text-muted-foreground mb-6">{service.desc}</p>
+                  <Link href="/services" className="text-secondary font-medium hover:underline inline-flex items-center gap-2">
+                    En savoir plus <ChevronRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Recent Works Section */}
+        <section className="py-24 bg-muted/30">
+          <div className="container mx-auto px-6">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">Réalisations Récentes</h2>
+              <p className="text-muted-foreground text-lg">
+                Découvrez en images nos dernières interventions sur le terrain. Rapidité et professionnalisme garantis.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {[
+                { url: "/Gemini_Generated_Image_k8zicjk8zicjk8zi.png", title: "Remplacement pare-brise" },
+                { url: "/WhatsApp Image 2026-04-07 at 13.33.13.jpeg", title: "Remplacement pare-brise" },
+                { url: "/WhatsApp Image 2026-04-07 at 13.33.12.jpeg", title: "Remplacement pare-brise" },
+                { url: "/WhatsApp Image 2026-04-07 at 13.34.18.jpeg", title: "Remplacement pare-brise" },
+                { url: "/WhatsApp Image 2026-04-07 at 13.34.13.jpeg", title: "Remplacement pare-brise" },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group relative h-64 overflow-hidden rounded-xl shadow-md bg-black"
+                >
+                  <Image
+                    src={item.url}
+                    alt={item.title}
+                    fill
+                    unoptimized
+                    className="object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-70"
+                  />
+                  <div className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                    <p className="text-white text-sm font-medium">{item.title}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Call to Action Section */}
+        <section className="py-20">
+          <div className="container mx-auto px-6">
+            <div className="bg-primary rounded-3xl p-12 overflow-hidden relative">
+              <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">
+                <Truck className="w-full h-full rotate-12 translate-x-1/4" />
+              </div>
+              
+              <div className="relative z-10 max-w-2xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                  Besoin d'une assistance immédiate ?
+                </h2>
+                <p className="text-blue-100 text-lg mb-10">
+                  Ne restez pas bloqué sur le bord de la route. Nos opérateurs sont prêts à vous envoyer le dépanneur le plus proche.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <Button size="lg" className="bg-secondary text-primary hover:bg-white transition-colors gap-2 px-8 font-bold">
+                    <PhoneCall className="h-5 w-5" /> Appeler le +225 272228181813
+                  </Button>
+                  <div className="flex items-center gap-4 text-white/80">
+                    <div className="flex -space-x-2">
+                      {[1, 2, 3].map((i) => (
+                        <div key={i} className="w-8 h-8 rounded-full border-2 border-primary bg-gray-300 overflow-hidden">
+                          <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="avatar" />
+                        </div>
                       ))}
                     </div>
-                    <p className="text-foreground/80 italic mb-6 leading-relaxed">&quot;{t.text}&quot;</p>
-                    <div>
-                      <p className="font-semibold text-foreground">{t.name}</p>
-                      <p className="text-sm text-muted-foreground">{t.city}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+                    <span className="text-sm">
+                      <span className="font-bold text-white">4.9/5</span> basé sur 2k+ avis
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-    </div>);
+        </section>
+      </main>
+    </div>
+  );
 }

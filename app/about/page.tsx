@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Shield, Award, Users, Heart, CheckCircle, Target, Eye } from "lucide-react";
+import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,7 +18,7 @@ const fadeUp = {
 const values = [
   { icon: Shield, title: "Fiabilité", description: "Des interventions professionnelles avec des pièces certifiées et une garantie à vie sur tous nos services." },
   { icon: Award, title: "Excellence", description: "Une équipe d'experts formés aux dernières technologies du secteur automobile." },
-  { icon: Users, title: "Proximité", description: "+80 centres à travers le Maroc pour être toujours proche de nos clients." },
+  { icon: Users, title: "Proximité", description: "+02 centres à travers la côte d'ivoire pour être toujours proche de nos clients." },
   { icon: Heart, title: "Engagement", description: "Un service client dédié qui vous accompagne de A à Z dans vos démarches." },
 ];
 
@@ -35,12 +36,41 @@ const QuiSommesNous = () => {
     <div className="min-h-screen bg-background">
       
 
-      <section className="gradient-navy pt-28 pb-16">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-secondary text-sm uppercase tracking-widest mb-2">Découvrez notre histoire</p>
-          <h1 className="text-3xl md:text-5xl font-bold text-primary">
-            Qui <span className="text-primary">Sommes-Nous</span> ?
-          </h1>
+      <section className="gradient-navy pt-32 pb-20 overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="relative h-[400px] md:h-[600px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10"
+            >
+              <Image
+                src="/Gemini_Generated_Image_k8zicjk8zicjk8zi.png"
+                alt="Réparateur de pare-brise en plein travail"
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-left"
+            >
+              <p className="text-secondary text-sm uppercase tracking-widest mb-4 font-semibold">Découvrez notre histoire</p>
+              <h1 className="text-4xl md:text-6xl font-bold text-primary mb-6 leading-tight">
+                Qui <span className="text-primary">Sommes-Nous</span> ?
+              </h1>
+              <p className="text-primary/90 text-lg leading-relaxed max-w-xl">
+                Rapide Auto Dépannage est né d'une volonté simple : offrir aux automobilistes un service d'assistance transparent, rapide et d'une qualité irréprochable.
+                Depuis plus de 10 ans, nous combinons savoir-faire artisanal et technologies de pointe pour garantir votre sécurité sur la route.
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -55,7 +85,7 @@ const QuiSommesNous = () => {
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground">Notre Mission</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  Chez Rapide Auto Dépannage, notre mission est de fournir un service de remplacement de pare-brise et de dépannage automobile de la plus haute qualité à travers tout le Maroc.
+                  Chez Rapide Auto Dépannage, notre mission est de fournir un service de remplacement de pare-brise et de dépannage automobile de la plus haute qualité à travers toute la Côte d'Ivoire.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   Nous nous engageons à offrir une expérience client exceptionnelle, des interventions rapides et des solutions durables, agréées par toutes les compagnies d'assurance.
@@ -70,7 +100,7 @@ const QuiSommesNous = () => {
                   Devenir le leader national du remplacement de pare-brise et du dépannage automobile, reconnu pour notre excellence, notre innovation et notre réseau étendu.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Nous aspirons à couvrir chaque ville du Maroc avec un centre technique de proximité, pour que chaque automobiliste bénéficie d'un service rapide et de qualité.
+                  Nous aspirons à couvrir chaque ville de la Côte d'Ivoire avec un centre technique de proximité, pour que chaque automobiliste bénéficie d'un service rapide et de qualité.
                 </p>
               </motion.div>
             </motion.div>

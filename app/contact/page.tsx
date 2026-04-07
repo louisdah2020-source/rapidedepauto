@@ -17,11 +17,11 @@ const fadeUp = {
 };
 
 const contactInfo = [
-  { icon: Phone, label: "Téléphone", value: "+225 2 22 40 00 00", href: "tel:+22522240000" },
-  { icon: MessageCircle, label: "WhatsApp", value: "+225 0 7 07 07 07 07", href: "https://wa.me/225707070707" },
-  { icon: Mail, label: "Email", value: "contact@rapideautodepannage.ci", href: "mailto:contact@rapideautodepannage.ci" },
+  { icon: Phone, label: "Téléphone", value: "+225 272228181813", href: "tel:+225272228181813" },
+  { icon: MessageCircle, label: "WhatsApp", value: "+225 0702050579", href: "https://wa.me/2250702050579" },
+  { icon: Mail, label: "Email", value: "infos@rapideautodepannage.com", href: "mailto:infos@rapideautodepannage.com" },
   { icon: MapPin, label: "Adresse", value: "Plateau, Abidjan", href: "#" },
-  { icon: Clock, label: "Horaires", value: "Lun-Ven 8:30-18:30, Sam 9:00-13:00", href: "#" },
+  { icon: Clock, label: "Horaires", value: "Lun-Ven 8:30-16:30, Sam 8:30-12:30", href: "#" },
 ];
 
 const Contact = () => {
@@ -118,7 +118,7 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="rounded-2xl overflow-hidden shadow-xl border border-border">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.7812697895047!2d-4.0088!3d5.3364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec54a0dac16c2ed%3A0x6f0b8e0a8e0a8e0!2sAbidjan!5e0!3m2!1sfr!2sci!4v1"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.586427680005!2d-4.001202199999999!3d5.327015899999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfc1eb3dc8f9c8a7%3A0xa3a650c7129c8044!2sRAPIDE%20AUTO%20GROUPE!5e0!3m2!1sfr!2sde!4v1775564435824!5m2!1sfr!2sde"
               width="100%"
               height="350"
               style={{ border: 0 }}

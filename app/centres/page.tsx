@@ -14,14 +14,14 @@ const fadeUp = {
 };
 
 const centres = [
-  { city: "Abidjan", address: "Plateau, Avenue Chardy, Immeuble SOTRA, Cocody", phone: "+225 22 48 12 34", hours: "Lun-Ven 8:30-18:30, Sam 9:00-13:00" },
-  { city: "Yamoussoukro", address: "Avenue de la Paix, Résidence Présidentielle", phone: "+225 30 64 56 78", hours: "Lun-Ven 8:30-18:30, Sam 9:00-13:00" },
-  { city: "Bouaké", address: "Zone Industrielle, Rue du Commerce Lot 45", phone: "+225 31 63 45 12", hours: "Lun-Ven 8:00-18:00, Sam 9:00-12:00" },
-  { city: "Daloa", address: "Route de Gagnoa, Quartier Industriel", phone: "+225 32 79 23 45", hours: "Lun-Ven 8:30-18:00, Sam 9:00-13:00" },
-  { city: "Gagnoa", address: "Boulevard du Gouverneur, Zone Commerciale", phone: "+225 32 75 89 01", hours: "Lun-Ven 8:30-18:30, Sam 9:00-13:00" },
-  { city: "San-Pédro", address: "Avenue de la Mer, Immeuble Côte d'Ivoire, N°8", phone: "+225 34 77 54 32", hours: "Lun-Ven 8:00-18:00, Sam 9:00-12:00" },
-  { city: "Korhogo", address: "Quartier Sonakoura, Rue Amadou Kourouma", phone: "+225 36 85 67 12", hours: "Lun-Ven 8:30-18:00, Sam 9:00-13:00" },
-  { city: "Man", address: "Boulevard de l'Indépendance, Résidence Mont Tonkoui", phone: "+225 37 81 45 67", hours: "Lun-Ven 8:30-18:00, Sam 9:00-12:00" },
+  { city: "Abidjan", address: "Avenue Aoussou koffi", phone: "+225 0702050579", hours: "Lun-Ven 8:30-16:30, Sam 8:30-12:30" },
+  { city: "Yamoussoukro", address: "Avenue de la Paix, Résidence Présidentielle", phone: "+225 0701141434", hours: "Lun-Ven 8:30-16:30, Sam 8:30-12:30" },
+  // { city: "Bouaké", address: "Zone Industrielle, Rue du Commerce Lot 45", phone: "+225 31 63 45 12", hours: "Lun-Ven 8:00-18:00, Sam 9:00-12:00" },
+  // { city: "Daloa", address: "Route de Gagnoa, Quartier Industriel", phone: "+225 32 79 23 45", hours: "Lun-Ven 8:30-18:00, Sam 9:00-13:00" },
+  // { city: "Gagnoa", address: "Boulevard du Gouverneur, Zone Commerciale", phone: "+225 32 75 89 01", hours: "Lun-Ven 8:30-18:30, Sam 9:00-13:00" },
+  // { city: "San-Pédro", address: "Avenue de la Mer, Immeuble Côte d'Ivoire, N°8", phone: "+225 34 77 54 32", hours: "Lun-Ven 8:00-18:00, Sam 9:00-12:00" },
+  // { city: "Korhogo", address: "Quartier Sonakoura, Rue Amadou Kourouma", phone: "+225 36 85 67 12", hours: "Lun-Ven 8:30-18:00, Sam 9:00-13:00" },
+  // { city: "Man", address: "Boulevard de l'Indépendance, Résidence Mont Tonkoui", phone: "+225 37 81 45 67", hours: "Lun-Ven 8:30-18:00, Sam 9:00-12:00" },
 ];
 
 const Centres = () => {
@@ -61,7 +61,7 @@ const Centres = () => {
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
             <motion.h2 variants={fadeUp} custom={0} className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-              +80 centres à travers la Côte d'Ivoire
+              +02 centres à travers la Côte d'Ivoire
             </motion.h2>
             <motion.p variants={fadeUp} custom={1} className="text-muted-foreground max-w-xl mx-auto">
               Chaque centre dispose d'une équipe certifiée et d'un équipement de pointe pour vous servir.
